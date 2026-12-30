@@ -4,12 +4,12 @@ import torch.nn as nn
 # output = [ ( input - kernel + 2(padding) ) / stride ] + 1
 
 class AlexNet(nn.Module):
-    def __init__(self, in_channels=3, out_channels=96):
+    def __init__(self, in_channels=3, num_classes=2):
         super().__init__()
 
         self.layer1 = nn.Sequential(
-            nn.Conv2d(in_channels, out_channels, kernel_size=11, stride=4, padding=2),
-            nn.BatchNorm2d(out_channels),
+            nn.Conv2d(in_channels, 96, kernel_size=11, stride=4, padding=2),
+            nn.BatchNorm2d(96),
             nn.ReLU(inplace=True),
             nn.MaxPool2d(kernel_size=3, stride=2)
         )
@@ -52,7 +52,7 @@ class AlexNet(nn.Module):
             nn.Dropout(p=0.5)
         )
         # 2 since im doing binary classification 
-        self.classification = nn.Linear(4096, 2)
+        self.classification = nn.Linear(4096, num_classes)
 
     def forward(self, x):
         output = self.layer1(x)
